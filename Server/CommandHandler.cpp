@@ -209,8 +209,11 @@ void CommandHandler::setColor(Communication& comm, std::vector<std::string> args
 			return;
 		}
 		device->setRedValue(r);
+		OS_Sleep(10);
 		device->setGreenValue(g);
+		OS_Sleep(10);
 		device->setBlueValue(b);
+		OS_Sleep(10);
 		device->setWhiteValue(w);
 		OS_Sleep(10);
 	}
