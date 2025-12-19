@@ -45,6 +45,9 @@
     <ClCompile Include="Client.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="CommandHandler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="ServerCallbackHandler.h">
@@ -53,7 +56,7 @@
     <ClInclude Include="DmxDllAccess.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="commands.hpp">
+    <ClInclude Include="CommandHandler.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="LightProgram.hpp">

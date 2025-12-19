@@ -92,6 +92,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <AdditionalIncludeDirectories>..\Network</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -160,6 +161,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Client.cpp" />
+    <ClCompile Include="CommandHandler.cpp" />
     <ClCompile Include="LightServer.cpp" />
     <ClCompile Include="Device.cpp" />
     <ClCompile Include="DmxDllAccess.cpp" />
@@ -173,7 +175,7 @@
   <ItemGroup>
     <ClInclude Include="LightServer.hpp" />
     <ClInclude Include="Client.hpp" />
-    <ClInclude Include="commands.hpp" />
+    <ClInclude Include="CommandHandler.hpp" />
     <ClInclude Include="Device.hpp" />
     <ClInclude Include="DmxDllAccess.h" />
     <ClInclude Include="LightProgram.hpp" />

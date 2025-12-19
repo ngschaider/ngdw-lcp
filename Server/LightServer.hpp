@@ -9,9 +9,8 @@
 #include "Client.hpp"
 #include "LightProgram.hpp"
 #include "ServerCallbackHandler.h"
+#include "Device.hpp"
 #include <cstdint>
-
-using CommandHandler = std::function<void(Communication&, std::vector<std::string>)>;
 
 class LightServer {
 public:
@@ -26,9 +25,6 @@ public:
 	LightServer(LightServer const&) = delete;
 	void operator=(LightServer const&) = delete;
 
-	const void registerCommand(std::string, CommandHandler);
-	const CommandHandler getCommandHandler(std::string);
-
 	std::shared_ptr<LightProgram> getProgram(size_t number);
 
 	/**
@@ -36,15 +32,23 @@ public:
 	* Incoming messages are handled by ServerCallbackHandler.
 	**/
 	void exec(uint16_t);
+
+	DmxDllAccess& getDmx();
+
+	void addDevice(std::shared_ptr<Device>);
+	std::shared_ptr<Device> getDeviceByNumber(unsigned int);
+
+	const std::vector<std::shared_ptr<Device>> getDevices();
 protected:
 	ServerCallbackHandler serverCallbackHandler;
 	std::shared_ptr<ServerCallbackHandler> serverCbHandler;
 	Communication communication;
 
-	std::unordered_map<std::string, CommandHandler> commands;
 	std::vector<std::shared_ptr<LightProgram>> programs;
-	std::vector<std::shared_ptr<Client>> clients;
+	std::vector<std::shared_ptr<Device>> devices;
 private:
 	// Make the constructor private so we can not create instances from outside
 	LightServer();
+
+	DmxDllAccess dmx;
 };

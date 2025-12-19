@@ -10,6 +10,6 @@ class Client {
 public:
 	Client() = delete;
 
-	static size_t version;
+	static unsigned int version;
 
 };

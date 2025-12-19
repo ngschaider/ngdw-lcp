@@ -5,12 +5,15 @@
 #include <memory>
 #include "../Network/Communication.h"
 #include "../Network/OS_depend.h"
-#include "commands.hpp"
+#include "CommandHandler.hpp"
 #include "LightServer.hpp"
 #include "ServerCallbackHandler.h"
 
 int main() {
 	LightServer& server = LightServer::getInstance();
-	registerCommands();
+
+	std::shared_ptr<Device> device1 = std::make_shared<Device>(1, 1);
+	server.addDevice(device1);
+
 	server.exec(1337);
 }

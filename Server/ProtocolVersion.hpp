@@ -2,9 +2,8 @@
 
 #include <vector>
 
-class ProtocolVersion {
-public:
-	static const size_t DEFAULT;
-	static const size_t V100;
-	static const std::vector<size_t> SUPPORTED;
+const unsigned int VERSION_V100 = 100;
+
+static const std::vector<unsigned int> SUPPORTED_PROTOCOL_VERSIONS = {
+	VERSION_V100,
 };

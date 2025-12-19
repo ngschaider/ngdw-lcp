@@ -7,19 +7,24 @@
 #include "LightProgram.hpp"
 #include "LightServer.hpp"
 #include "ServerCallbackHandler.h"
+#include "Device.hpp"
 
-const void LightServer::registerCommand(std::string messageType, CommandHandler command) {
-	if (this->commands.count(messageType) > 0) throw std::invalid_argument(__FUNCSIG__);
-
-	this->commands[messageType] = command;
+DmxDllAccess& LightServer::getDmx() {
+	return this->dmx;
 }
 
-const CommandHandler LightServer::getCommandHandler(std::string messageType) {
-	CommandHandler handler = this->commands[messageType];
-
-	return handler;
+const std::vector<std::shared_ptr<Device>> LightServer::getDevices() {
+	return this->devices;
 }
 
+std::shared_ptr<Device> LightServer::getDeviceByNumber(unsigned int deviceNumber) {
+	auto it = std::find_if(this->devices.begin(), this->devices.end(), [deviceNumber](std::shared_ptr<Device> device) -> bool {
+		return device->getDeviceNumber() == deviceNumber;
+		});
+
+	if (it == this->devices.end()) return nullptr;
+	return *it;
+}
 
 std::shared_ptr<LightProgram> LightServer::getProgram(size_t number) {
 	auto programIterator = std::find_if(this->programs.begin(), this->programs.end(), [number](std::shared_ptr<LightProgram> program) -> bool {
@@ -36,8 +41,14 @@ std::shared_ptr<LightProgram> LightServer::getProgram(size_t number) {
 	return program;
 }
 
+void LightServer::addDevice(std::shared_ptr<Device> device) {
+	this->devices.push_back(device);
+}
+
 LightServer::LightServer() : communication(std::shared_ptr<ServerCallbackHandler>(&this->serverCallbackHandler)) {
 	this->serverCallbackHandler.SetCommunicationLayer(&this->communication);
+
+	this->dmx.Init();
 }
 
 LightServer::~LightServer() {

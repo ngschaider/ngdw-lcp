@@ -1,0 +1,9 @@
+.vs/
+Client/Debug/
+Client/x64
+DMX/Debug/
+DMX/x64/
+Network/Debug/
+Network/x64/
+Server/Debug/
+Server/x64/

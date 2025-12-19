@@ -60,7 +60,7 @@ static std::string numberToString(const size_t num) {
 }
 
 static size_t stringToNumber(const std::string& str) {
-	if (str.size() != 3) throw std::invalid_argument(__FUNCSIG__);
+	if (str.size() == 0) throw std::invalid_argument(__FUNCSIG__);
 
 	size_t num = std::stoul(str);
 	return num;

@@ -1,31 +1,50 @@
 #include <tuple>
 #include "Device.hpp"
+#include "LightServer.hpp"
+#include "DmxDllAccess.h"
 
-void Device::setRedValue(unsigned int) {
-	// TODO: implement
+Device::Device(unsigned int deviceNumber, unsigned int channel) : 
+	deviceNumber(deviceNumber), 
+	channel(channel) {
 }
 
-void Device::setGreenValue(unsigned int) {
-	// TODO: implement
+unsigned int Device::getDeviceNumber() {
+	return this->deviceNumber;
 }
 
-void Device::setBlueValue(unsigned int) {
-	// TODO: implement
+void Device::setRedValue(unsigned int value) {
+	int kvps[] = { this->channel, static_cast<int>(value) };
+	LightServer::getInstance().getDmx().SetChannelValue(kvps, 1);
+	this->redValue = value;
 }
 
-void Device::setWhiteValue(unsigned int) {
-	// TODO: implement
+void Device::setGreenValue(unsigned int value) {
+	int kvps[] = { this->channel + 1, static_cast<int>(value) };
+	LightServer::getInstance().getDmx().SetChannelValue(kvps, 1);
+	this->greenValue = value;
 }
 
-unsigned int Device::getRedValue() {
+void Device::setBlueValue(unsigned int value) {
+	int kvps[] = { this->channel + 2, static_cast<int>(value) };
+	LightServer::getInstance().getDmx().SetChannelValue(kvps, 1);
+	this->blueValue = value;
+}
+
+void Device::setWhiteValue(unsigned int value) {
+	int kvps[] = { this->channel + 3, static_cast<int>(value) };
+	LightServer::getInstance().getDmx().SetChannelValue(kvps, 1);
+	this->whiteValue = value;
+}
+
+unsigned int Device::getRedValue() const {
 	return this->redValue;
 }
 
-unsigned int Device::getGreenValue() {
+unsigned int Device::getGreenValue() const {
 	return this->greenValue;
 }
 
-unsigned int Device::getBlueValue() {
+unsigned int Device::getBlueValue() const {
 	return this->blueValue;
 }
 
